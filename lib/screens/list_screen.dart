@@ -3,10 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 import 'add_screen.dart';
-import 'edit_screen.dart'; // ✅ เพิ่ม
+import 'edit_screen.dart';
+import 'login_screen.dart'; // ✅ เพิ่ม
 
 class ListScreen extends StatefulWidget {
-  const ListScreen({super.key});
+  final Map user; // ✅ เพิ่ม
+
+  const ListScreen({super.key, required this.user}); // ✅ เพิ่ม
 
   @override
   State<ListScreen> createState() => _ListScreenState();
@@ -35,7 +38,6 @@ class _ListScreenState extends State<ListScreen> {
       Uri.parse("$baseUrl/api/delete_student.php"),
       body: {"id": id},
     );
-
     setState(() {});
   }
 
@@ -65,7 +67,23 @@ class _ListScreenState extends State<ListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Students")),
+
+      // ✅ แสดงชื่อ + logout
+      appBar: AppBar(
+        title: Text("Welcome ${widget.user['fullname']}"),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () {
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (_) => const LoginScreen()),
+                (route) => false,
+              );
+            },
+          )
+        ],
+      ),
 
       floatingActionButton: FloatingActionButton(
         child: const Icon(Icons.add),
@@ -151,7 +169,6 @@ class _ListScreenState extends State<ListScreen> {
                           "${u['department'] ?? ''}",
                         ),
 
-                        // 🔥 แก้ตรงนี้ (เพิ่ม edit)
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [

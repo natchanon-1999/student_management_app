@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:student_management_app/screens/list_screen.dart';
+import 'screens/login_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,9 +10,9 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp( // ❗ เอา const ออก
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: const ListScreen(), // ✅ ใส่ const ตรงนี้แทน
+      home: LoginScreen(), // ✅ เริ่มที่ login
     );
   }
 }
